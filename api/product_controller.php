@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__.'/../_init.php';
+Guard::adminOnly();
 
 if (get('action') === 'add') {
     $name = post('name');

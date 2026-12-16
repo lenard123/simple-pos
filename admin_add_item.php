@@ -59,6 +59,12 @@ $categories = Category::all();
                                 </div>
 
                                 <div class="form-control mt-16">
+                                    <label>Minimum Stock Level</label>
+                                    <input required="" type="number" step="1" min="0" name="min_stock_level" value="<?= DEFAULT_MIN_STOCK_LEVEL ?>" />
+                                    <span class="helper-text">Low stock alert triggers when stock falls to or below this level.</span>
+                                </div>
+
+                                <div class="form-control mt-16">
                                     <label>Price</label>
                                     <input required="" type="number" step=".25" name="price" />
                                 </div>

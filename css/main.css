@@ -8,10 +8,16 @@ body {
 
     --red-100: #FEE2E2;
     --red-500: #EF4444;
+    --red-700: #B91C1C;
+
+    --amber-100: #FEF3C7;
+    --amber-500: #F59E0B;
+    --amber-700: #B45309;
 
     --green-100: #DCFCE7;
     --green-300: #86EFAC;
     --green-500: #22C55E;
+    --green-700: #15803D;
 
     --primary: #3B82F6;
     --primary-lighter: #93C5FD;
@@ -117,5 +123,11 @@ body {
 .alert-success {
     background-color: var(--green-100);
     border-color: var(--green-500);
-    color: var(--green-500);
+    color: var(--green-700);
+}
+
+.alert-warning {
+    background-color: var(--amber-100);
+    border-color: var(--amber-500);
+    color: var(--amber-700);
 }

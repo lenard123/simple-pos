@@ -106,3 +106,198 @@ td {
 tr:hover td{
     background-color: var(--gray-100);
 }
+
+/* C1: Stock Notifications & Low Stock Alert UI */
+.nav-links-item {
+    position: relative;
+    text-align: center;
+}
+
+.nav-badge {
+    position: absolute;
+    top: 4px;
+    right: 12px;
+    background-color: var(--red-500);
+    color: #fff;
+    font-size: 0.72em;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    line-height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.stock-alert-banner {
+    background-color: var(--amber-100);
+    border: 1px solid var(--amber-500);
+    border-left: 5px solid var(--red-500);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin: 12px 0 16px;
+    color: var(--gray-700);
+}
+
+.stock-alert-banner-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.stock-alert-banner-title {
+    font-weight: 700;
+    font-size: 1.05em;
+    color: var(--red-700);
+}
+
+.stock-alert-list {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.stock-alert-list li {
+    margin: 4px 0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.78em;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-danger {
+    background-color: var(--red-100);
+    color: var(--red-700);
+}
+
+.badge-warning {
+    background-color: var(--amber-100);
+    color: var(--amber-700);
+}
+
+.badge-success {
+    background-color: var(--green-100);
+    color: var(--green-700);
+}
+
+.badge-neutral {
+    background-color: var(--gray-200);
+    color: var(--gray-700);
+}
+
+.row-out-of-stock td {
+    background-color: #FEF2F2;
+}
+
+.row-low-stock td {
+    background-color: #FFFBEB;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 12px 0 18px;
+}
+
+.summary-card {
+    background-color: #fff;
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    padding: 14px 16px;
+    border-top: 3px solid var(--primary);
+}
+
+.summary-card.danger {
+    border-top-color: var(--red-500);
+}
+
+.summary-card.warning {
+    border-top-color: var(--amber-500);
+}
+
+.summary-card-label {
+    font-size: 0.82em;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.summary-card-value {
+    font-size: 1.75em;
+    font-weight: 700;
+    margin-top: 4px;
+    color: var(--gray-700);
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-tab {
+    padding: 6px 12px;
+    border-radius: 4px;
+    background-color: #fff;
+    border: 1px solid var(--gray-300);
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+.filter-tab.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 0.85em;
+}
+
+.inline-threshold-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.inline-threshold-form input[type="number"] {
+    width: 72px;
+    padding: 4px 6px;
+    border: 1px solid var(--gray-400);
+    border-radius: 4px;
+}
+
+.section-heading {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 24px 0 8px;
+}
+
+.helper-text {
+    font-size: 0.82em;
+    color: var(--gray-500);
+    margin-top: 4px;
+}
+
+.text-muted {
+    color: var(--gray-400);
+}

@@ -40,6 +40,7 @@ $products = Product::all();
                     <hr/>
 
                     <?php displayFlashMessage('transaction') ?>
+                    <?php displayFlashMessage('stock_alert') ?>
 
                     <table id="productsTable">
                         <thead>
@@ -54,12 +55,23 @@ $products = Product::all();
                         <tbody>
                             <?php foreach ($products as $product) : ?>
                             <tr>
-                                <td><?= $product->name ?></td>
-                                <td><?= $product->category->name ?></td>
-                                <td><?= $product->quantity ?></td>
+                                <td><?= htmlspecialchars($product->name, ENT_QUOTES, 'UTF-8') ?></td>
+                                <td><?= htmlspecialchars($product->category->name, ENT_QUOTES, 'UTF-8') ?></td>
+                                <td>
+                                    <?= $product->quantity ?>
+                                    <?php if ($product->isOutOfStock()) : ?>
+                                        <span class="badge badge-danger">Out of Stock</span>
+                                    <?php elseif ($product->isLowStock()) : ?>
+                                        <span class="badge badge-warning">Low Stock</span>
+                                    <?php endif; ?>
+                                </td>
                                 <td><?= $product->price ?></td>
                                 <td>
-                                    <a @click="addToCart(<?= $product->id ?>)" href="#" class="text-green-300">Add Product</a>
+                                    <?php if ($product->isOutOfStock()) : ?>
+                                        <span class="text-muted">Unavailable</span>
+                                    <?php else : ?>
+                                        <a @click.prevent="addToCart(<?= $product->id ?>)" href="#" class="text-green-300">Add Product</a>
+                                    <?php endif; ?>
                                 </td>
                             </tr>
                             <?php endforeach; ?>

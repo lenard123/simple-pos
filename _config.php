@@ -11,3 +11,6 @@ define('ROLE_ADMIN', 'ADMIN');
 define('FLASH', 'flash_data');
 define('FLASH_ERROR', 'error');
 define('FLASH_SUCCESS', 'success');
+define('FLASH_WARNING', 'warning');
+
+define('DEFAULT_MIN_STOCK_LEVEL', 5);

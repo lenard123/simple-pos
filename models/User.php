@@ -87,5 +87,38 @@ class User
         }
 
         throw new Exception('Wrong email or password.');
-    } 
+    }
+
+    public static function all()
+    {
+        global $connection;
+
+        $stmt = $connection->prepare('SELECT * FROM `users` ORDER BY role, name');
+        $stmt->execute();
+
+        return array_map(function($item){ return new User($item); }, $stmt->fetchAll(PDO::FETCH_ASSOC));
+    }
+
+    public static function add($name, $email, $role, $password)
+    {
+        global $connection;
+
+        if ($name === '' || strlen($name) > 60) throw new Exception('Name is required (maximum 60 characters).');
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 60) throw new Exception('Enter a valid email (maximum 60 characters).');
+        if (!in_array($role, [ROLE_ADMIN, ROLE_CASHIER], true)) throw new Exception('Invalid role.');
+        if (strlen($password) < 8 || strlen($password) > 60) throw new Exception('Password must be 8 to 60 characters.');
+        if (static::findByEmail($email)) throw new Exception('Email already exists.');
+
+        // Stored as plain text to match the existing login() check
+        $stmt = $connection->prepare('INSERT INTO `users`(name, email, role, password) VALUES (:name, :email, :role, :password)');
+        $stmt->execute(['name' => $name, 'email' => $email, 'role' => $role, 'password' => $password]);
+    }
+
+    public function delete()
+    {
+        global $connection;
+
+        $stmt = $connection->prepare('DELETE FROM `users` WHERE id=:id');
+        $stmt->execute(['id' => $this->id]);
+    }
 }
